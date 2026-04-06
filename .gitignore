@@ -1,0 +1,25 @@
+# Build directories
+build/
+bin/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+api/venv/
+__pycache__/
+*.pyc
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.env
+
+# OS Files
+.DS_Store
