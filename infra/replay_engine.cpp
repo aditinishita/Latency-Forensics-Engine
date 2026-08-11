@@ -13,7 +13,7 @@ bool ReplayEngine::replay(const std::string& order_log_path,
                           double             cancel_ratio,
                           uint32_t           min_price)
 {
-    // Load orders from binary file
+
     std::vector<Order> orders(num_orders);
     FILE* f = fopen(order_log_path.c_str(), "rb");
     if (!f) {
@@ -29,11 +29,11 @@ bool ReplayEngine::replay(const std::string& order_log_path,
         return false;
     }
 
-    // Allocate output buffers
+
     auto* records = new PackedLatencyRecord[num_orders];
     auto* spikes  = new SpikeEvent[100000];
 
-    // Run engine with RecordingProbe
+
     uint64_t thresh = (uint64_t)(500.0 * tsc_ghz);
     MatchingEngine<RecordingProbe> eng;
     eng.init(num_orders, cancel_ratio, tsc_ghz, thresh, records, spikes, min_price);
@@ -41,7 +41,7 @@ bool ReplayEngine::replay(const std::string& order_log_path,
     RunStats rs = eng.run(orders.data());
     eng.destroy();
 
-    // Drain fill ring to a temp binary log for SHA-256 comparison
+
     std::string replay_log = order_log_path + ".replay";
     BinaryLog blog;
     blog.open(replay_log, num_orders * sizeof(FillRecord) + 4096);
@@ -57,7 +57,7 @@ bool ReplayEngine::replay(const std::string& order_log_path,
 
     bool fill_match = (actual_sha == expected_sha256);
 
-    // Store replay run in DB
+
     RunRecord rr{};
     rr.config_name   = "replay";
     rr.env_quality   = "CONTROLLED";
@@ -72,6 +72,12 @@ bool ReplayEngine::replay(const std::string& order_log_path,
     rr.created_at    = 0;
 
     int64_t rid = db.insert_run(rr);
+    if (rid <= 0) {
+        fprintf(stderr, "[DB] Replay result was not persisted.\n");
+        delete[] records;
+        delete[] spikes;
+        return false;
+    }
     if (new_run_id) *new_run_id = rid;
 
     delete[] records;

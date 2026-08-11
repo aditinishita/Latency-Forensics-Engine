@@ -11,10 +11,10 @@ struct LatencyStats {
     uint64_t p99_ns;
     uint64_t p999_ns;
     uint64_t max_ns;
-    uint64_t p99_queue_ns;    // p99 of queue_wait component only
-    uint64_t p99_match_ns;    // p99 of match_latency component only
-    uint64_t p99_publish_ns;  // p99 of publish_latency component only
-    double   stability_ratio; // max(first-half-p99, second-half-p99) / min; > 1.15 = unstable
+    uint64_t p99_queue_ns;
+    uint64_t p99_match_ns;
+    uint64_t p99_publish_ns;
+    double   stability_ratio;
 };
 
 class PostProcessor {
@@ -55,7 +55,7 @@ public:
         s.p99_match_ns   = pct(matches, 0.99);
         s.p99_publish_ns = pct(pubs,    0.99);
 
-        // Stability: compare p99 of first vs second half
+
         std::vector<uint64_t> h1(totals.begin(), totals.begin() + n_ / 2);
         std::vector<uint64_t> h2(totals.begin() + n_ / 2, totals.end());
         double p1 = (double)pct(h1, 0.99);

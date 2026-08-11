@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# build_release.sh — CMake -O3 -march=native release build wrapper.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

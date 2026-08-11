@@ -1,0 +1,15 @@
+{
+  "commit": "baseline",
+  "messages": 10000000,
+  "max_regression_pct": 10.0,
+  "max_tail_regression_pct": 15.0,
+  "max_ks_distance": 0.08,
+  "max_wasserstein_ns": 75.0,
+  "stages": {
+    "rx_decode": { "p50_ns": 30, "p95_ns": 55, "p99_ns": 80, "p999_ns": 120 },
+    "itch_parse": { "p50_ns": 70, "p95_ns": 110, "p99_ns": 150, "p999_ns": 240 },
+    "book_update": { "p50_ns": 120, "p95_ns": 260, "p99_ns": 400, "p999_ns": 900 },
+    "risk": { "p50_ns": 40, "p95_ns": 70, "p99_ns": 90, "p999_ns": 140 },
+    "end_to_end": { "p50_ns": 260, "p95_ns": 520, "p99_ns": 780, "p999_ns": 1400 }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-08-11T17:08:01.274Z",
+  "api_base": "http://127.0.0.1:8000/api/v1",
+  "samples": [
+    {
+      "name": "api_run_launch_ack",
+      "ms": 4.5,
+      "project": "chromium-mobile"
+    },
+    {
+      "name": "tab_switch_live_dashboard",
+      "ms": 378.6,
+      "project": "chromium-mobile",
+      "viewport": "393x727"
+    },
+    {
+      "name": "run_launch_to_persisted_complete",
+      "ms": 10.1,
+      "project": "chromium-mobile"
+    },
+    {
+      "name": "run_completion_to_ui_update",
+      "ms": 6,
+      "project": "chromium-mobile"
+    }
+  ],
+  "console_errors": []
+}

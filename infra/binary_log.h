@@ -3,15 +3,15 @@
 #include <cstdint>
 #include <string>
 
-// BinaryLog: append-only mmap'd file for fill records.
-// SHA-256 computed after run completes.
-// Identical hashes across same-seed runs prove determinism.
+
+
+
 class BinaryLog {
 public:
-    int      fd_;         // POSIX file descriptor
-    uint8_t* mapped_;     // mmap'd write region
-    uint64_t write_pos_;  // current write offset in bytes
-    uint64_t capacity_;   // current mmap'd region size
+    int      fd_;
+    uint8_t* mapped_;
+    uint64_t write_pos_;
+    uint64_t capacity_;
 
     BinaryLog() : fd_(-1), mapped_(nullptr), write_pos_(0), capacity_(0) {}
 

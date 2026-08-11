@@ -1,6 +1,6 @@
-// replay_exact.cpp
-// Verifies: two runs with the same seed produce identical fill sequences (SHA-256 match).
-// Must exit 0 before any performance run.
+
+
+
 
 #include "../../engine/matching_engine.h"
 #include "../../engine/order_generator.h"
@@ -8,11 +8,11 @@
 #include <cstdio>
 #include <cstring>
 
-static const uint32_t N = 200000;  // 200K orders per run for speed
+static const uint32_t N = 200000;
 static const uint64_t SEED = 42;
 
-// Run the engine, drain all fills into a BinaryLog, return SHA-256 hash.
-static std::string run_and_hash(const char* log_path) {
+
+static std::string run_and_hash(const char* log_path, const char* policy) {
     auto* orders = new Order[N];
 
     OrderGenerator gen;
@@ -22,15 +22,15 @@ static std::string run_and_hash(const char* log_path) {
     auto* records = new PackedLatencyRecord[N];
     auto* spikes  = new SpikeEvent[10000];
 
-    // Use a plausible TSC frequency (3.0 GHz for test portability)
+
     double tsc_ghz = 3.0;
     uint64_t thresh = (uint64_t)(500.0 * tsc_ghz);
 
     MatchingEngine<RecordingProbe> eng;
-    eng.init(N, 0.20, tsc_ghz, thresh, records, spikes, 8500);
+    eng.init(N, 0.20, tsc_ghz, thresh, records, spikes, 8500, policy);
     eng.run(orders);
 
-    // Drain fill ring to binary log
+
     BinaryLog blog;
     blog.open(log_path, N * sizeof(FillRecord) + 4096);
     FillRecord fr;
@@ -49,30 +49,27 @@ static std::string run_and_hash(const char* log_path) {
 int main() {
     printf("=== replay_exact ===\n");
 
-    printf("Run 1 (seed=%llu, n=%u)...\n", (unsigned long long)SEED, N);
-    std::string hash1 = run_and_hash("/tmp/lf_test_run1.bin");
-    printf("  SHA-256: %s\n", hash1.c_str());
+    const char* policies[] = {"canonical", "toxic_defense"};
 
-    printf("Run 2 (seed=%llu, n=%u)...\n", (unsigned long long)SEED, N);
-    std::string hash2 = run_and_hash("/tmp/lf_test_run2.bin");
-    printf("  SHA-256: %s\n", hash2.c_str());
+    for (int p_idx = 0; p_idx < 2; p_idx++) {
+        const char* p = policies[p_idx];
+        printf("\n--- Policy: %s ---\n", p);
 
+        std::string h1 = run_and_hash("/tmp/lf_test_run1.bin", p);
+        printf("  Run 1 SHA: %s\n", h1.c_str());
+
+        std::string h2 = run_and_hash("/tmp/lf_test_run2.bin", p);
+        printf("  Run 2 SHA: %s\n", h2.c_str());
+
+        if (h1.empty() || h2.empty() || h1 != h2) {
+            printf("\nFAIL: SHA-256 mismatch or empty (%s)!\n", p);
+            return 1;
+        }
+        printf("PASS: Deterministic for policy %s.\n", p);
+    }
     remove("/tmp/lf_test_run1.bin");
     remove("/tmp/lf_test_run2.bin");
 
-    if (hash1.empty() || hash2.empty()) {
-        printf("FAIL: one or both hashes are empty (no fills generated?)\n");
-        return 1;
-    }
-
-    if (hash1 == hash2) {
-        printf("\nPASS: SHA-256 identical across runs — engine is deterministic.\n");
-        printf("  fill_match = true\n");
-        return 0;
-    } else {
-        printf("\nFAIL: SHA-256 mismatch — engine is NOT deterministic!\n");
-        printf("  Run 1: %s\n", hash1.c_str());
-        printf("  Run 2: %s\n", hash2.c_str());
-        return 1;
-    }
+    printf("\nALL DETERMINISM CHECKS PASSED.\n");
+    return 0;
 }

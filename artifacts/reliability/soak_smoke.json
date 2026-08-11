@@ -1,0 +1,144 @@
+{
+  "database_after": {
+    "db_bytes": 11603968,
+    "duplicate_run_ids": [],
+    "metrics": 151,
+    "runs": 146,
+    "spikes": 184389
+  },
+  "database_before": {
+    "db_bytes": 11603968,
+    "duplicate_run_ids": [],
+    "metrics": 146,
+    "runs": 141,
+    "spikes": 184389
+  },
+  "docker_after": {},
+  "docker_before": {},
+  "health_failures": [],
+  "launch_errors": [],
+  "logs": {
+    "lock_hits": []
+  },
+  "missing_metrics": [],
+  "passed": true,
+  "requested": {
+    "delay_ms": 100,
+    "orders": 500,
+    "run_timeout_seconds": 30.0,
+    "runs": 5
+  },
+  "samples": [
+    {
+      "complete_seconds": 3.02,
+      "config_name": "soak_1785336043_00001",
+      "db": {
+        "db_bytes": 11603968,
+        "duplicate_run_ids": [],
+        "metrics": 147,
+        "runs": 142,
+        "spikes": 184389
+      },
+      "docker": {},
+      "index": 1,
+      "launch_error": null,
+      "launch_id": "1785336044176_280c344b",
+      "launch_ms": 180.53,
+      "metrics_error": null,
+      "metrics_ok": true,
+      "run_id": 142
+    },
+    {
+      "complete_seconds": 3.274,
+      "config_name": "soak_1785336043_00002",
+      "db": {
+        "db_bytes": 11603968,
+        "duplicate_run_ids": [],
+        "metrics": 148,
+        "runs": 143,
+        "spikes": 184389
+      },
+      "docker": {},
+      "index": 2,
+      "launch_error": null,
+      "launch_id": "1785336047715_63205d39",
+      "launch_ms": 13.01,
+      "metrics_error": null,
+      "metrics_ok": true,
+      "run_id": 143
+    },
+    {
+      "complete_seconds": 2.743,
+      "config_name": "soak_1785336043_00003",
+      "db": {
+        "db_bytes": 11603968,
+        "duplicate_run_ids": [],
+        "metrics": 149,
+        "runs": 144,
+        "spikes": 184389
+      },
+      "docker": {},
+      "index": 3,
+      "launch_error": null,
+      "launch_id": "1785336051371_e3b13f43",
+      "launch_ms": 13.77,
+      "metrics_error": null,
+      "metrics_ok": true,
+      "run_id": 144
+    },
+    {
+      "complete_seconds": 3.047,
+      "config_name": "soak_1785336043_00004",
+      "db": {
+        "db_bytes": 11603968,
+        "duplicate_run_ids": [],
+        "metrics": 150,
+        "runs": 145,
+        "spikes": 184389
+      },
+      "docker": {},
+      "index": 4,
+      "launch_error": null,
+      "launch_id": "1785336054491_b5fb2972",
+      "launch_ms": 14.04,
+      "metrics_error": null,
+      "metrics_ok": true,
+      "run_id": 145
+    },
+    {
+      "complete_seconds": 3.193,
+      "config_name": "soak_1785336043_00005",
+      "db": {
+        "db_bytes": 11603968,
+        "duplicate_run_ids": [],
+        "metrics": 151,
+        "runs": 146,
+        "spikes": 184389
+      },
+      "docker": {},
+      "index": 5,
+      "launch_error": null,
+      "launch_id": "1785336057948_4a6120cb",
+      "launch_ms": 13.89,
+      "metrics_error": null,
+      "metrics_ok": true,
+      "run_id": 146
+    }
+  ],
+  "summary": {
+    "completed_runs": 5,
+    "db_growth_bytes": 0,
+    "health_failures": 0,
+    "launch_errors": 0,
+    "lock_hits": 0,
+    "memory_growth": [],
+    "missing_metrics": 0,
+    "timeouts": 0
+  },
+  "thresholds": {
+    "max_db_growth_mb": 512,
+    "max_memory_growth_mb": 512,
+    "memory_failures": []
+  },
+  "timeouts": []
+}

@@ -1,0 +1,6 @@
+scenario,run_id,prediction_state,degradation_class,lead_orders,lead_time_seconds,precision,recall,false_alarm_rate,missed_breach_rate,outcome_observed,confidence_pct,top_causes,estimated_risk_usd
+Flash Crash,224,EARLY_WARNING,CPU_CONTENTION,31668,0.003487,1.0,1.0,0.0,0.0,True,99.0,heartbeat_wobble:53.5%; fill_variance:46.4%; queue_entropy:0.1%,2508.11
+Liquidity Vacuum,220,EARLY_WARNING,MARKET_STRESS,23900,0.002027,1.0,1.0,0.0,0.0,True,99.0,fill_variance:97.7%; heartbeat_wobble:2.3%; queue_entropy:0.0%,1892.88
+Quote Stuffing,223,EARLY_WARNING,MARKET_STRESS,3132,0.000184,1.0,1.0,0.0,0.0,True,99.0,fill_variance:57.8%; heartbeat_wobble:41.9%; cancel_skew:0.2%,248.05
+Opening Auction Burst,221,EARLY_WARNING,MARKET_STRESS,49220,0.004921,1.0,1.0,0.0,0.0,True,99.0,fill_variance:79.6%; heartbeat_wobble:20.4%; queue_entropy:0.0%,3898.22
+Risk Breach Drill,221,EARLY_WARNING,MARKET_STRESS,49220,0.004921,1.0,1.0,0.0,0.0,True,99.0,fill_variance:79.6%; heartbeat_wobble:20.4%; queue_entropy:0.0%,3898.22

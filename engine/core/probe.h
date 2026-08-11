@@ -3,9 +3,9 @@
 #include "latency_record.h"
 #include <cstdint>
 
-// NullProbe: all methods empty, always_inline.
-// Under -O3, compiler eliminates every call site entirely.
-// static_assert(sizeof(NullProbe) == 1) validates empty base optimisation.
+
+
+
 struct NullProbe {
     __attribute__((always_inline)) void on_ingress(size_t) noexcept {}
     __attribute__((always_inline)) void on_queue_enter(size_t) noexcept {}
@@ -16,15 +16,15 @@ struct NullProbe {
 };
 static_assert(sizeof(NullProbe) == 1);
 
-// RecordingProbe: records 6 TSC timestamps per order.
-// Writes PackedLatencyRecord[N] and optionally SpikeEvent[M].
+
+
 class RecordingProbe {
 public:
-    PackedLatencyRecord* records_;           // non-owning; pre-allocated array
-    SpikeEvent*          spikes_;            // non-owning; pre-allocated spike buffer
-    uint32_t             spike_count_;       // current spike buffer index
-    uint64_t             spike_threshold_tsc_; // threshold in TSC ticks
-    uint64_t             t0_, t1_, t2_, t3_, t4_;  // transient per-order captures
+    PackedLatencyRecord* records_;
+    SpikeEvent*          spikes_;
+    uint32_t             spike_count_;
+    uint64_t             spike_threshold_tsc_;
+    uint64_t             t0_, t1_, t2_, t3_, t4_;
 
     void init(PackedLatencyRecord* recs, SpikeEvent* spikes, uint64_t threshold_tsc) {
         records_             = recs;
@@ -49,7 +49,7 @@ public:
             (uint32_t)(t4_ - t3_),
             (uint32_t)(t5  - t4_)
         };
-        // Spike check: sampled every 8th order to reduce overhead
+
         if ((i & 7) == 0) {
             uint64_t total = t5 - t0_;
             if (total > spike_threshold_tsc_) {
@@ -63,7 +63,7 @@ public:
                 e.best_bid_px         = bid;
                 e.best_ask_px         = ask;
                 e.node_pool_remaining = pool_rem;
-                e.cancel_map_occupancy = 0;  // set externally if needed
+                e.cancel_map_occupancy = 0;
                 e.batch_size          = 1;
             }
         }

@@ -1,4 +1,4 @@
-// throughput_bench.cpp — measures raw engine throughput with NullProbe.
+
 #include "../../engine/matching_engine.h"
 #include "../../engine/order_generator.h"
 #include "../../engine/core/timing.h"

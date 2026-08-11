@@ -1,5 +1,6 @@
 # Build directories
 build/
+build-*/
 bin/
 CMakeCache.txt
 CMakeFiles/
@@ -11,15 +12,33 @@ cmake_install.cmake
 *.db-shm
 *.db-wal
 
+# Large market data captures
+*.itch
+
 # Python
 api/venv/
+api/.venv/
+venv/
+.venv/
+.api-venv/
 __pycache__/
 *.pyc
 
 # Node / Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
 .env
+.env.*
+!.env.example
+
+# Runtime output
+logs/
+api/*.log
+frontend/*.log
+run_summary.csv
+spikes.csv
 
 # OS Files
 .DS_Store

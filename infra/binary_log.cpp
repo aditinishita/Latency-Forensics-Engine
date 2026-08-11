@@ -35,7 +35,7 @@ void BinaryLog::extend() {
     uint64_t new_cap = capacity_ * 2;
     munmap(mapped_, capacity_);
     if (ftruncate(fd_, (off_t)new_cap) != 0) {
-        // Extend failed; continue with old capacity
+
     }
     capacity_ = new_cap;
     mapped_ = (uint8_t*)mmap(nullptr, capacity_, PROT_READ | PROT_WRITE, MAP_SHARED, fd_, 0);
@@ -72,10 +72,10 @@ std::string BinaryLog::sha256() const {
 
 void BinaryLog::close() {
     if (mapped_) {
-        // Truncate file to actual written size
+
         if (fd_ >= 0) {
             int rc = ftruncate(fd_, (off_t)write_pos_);
-            (void)rc; // non-critical: best-effort trim; ignore failure
+            (void)rc;
         }
         munmap(mapped_, capacity_);
         mapped_ = nullptr;

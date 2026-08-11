@@ -1,4 +1,4 @@
-// latency_bench.cpp — measures per-order latency percentiles with RecordingProbe.
+
 #include "../../engine/matching_engine.h"
 #include "../../engine/order_generator.h"
 #include "../../engine/core/timing.h"

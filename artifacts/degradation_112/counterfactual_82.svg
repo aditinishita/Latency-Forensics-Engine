@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420">
+<rect width="100%" height="100%" fill="#181825"/>
+<text x="80" y="28" fill="#cdd6f4" font-family="Arial" font-size="18" font-weight="700">Counterfactual p99 Replay</text>
+<line x1="80" y1="334" x2="790" y2="334" stroke="#45475a"/>
+<line x1="80" y1="48" x2="80" y2="334" stroke="#45475a"/>
+<rect x="102.48" y="48.00" width="73.37" height="286.00" rx="3" fill="#f38ba8"/>
+<text x="139.17" y="41.00" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">769</text>
+<text x="139.17" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">observed</text>
+<rect x="220.82" y="145.44" width="73.37" height="188.56" rx="3" fill="#89b4fa"/>
+<text x="257.50" y="138.44" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">507</text>
+<text x="257.50" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">throttle
+cancels
+by
+15</text>
+<rect x="339.15" y="88.17" width="73.37" height="245.83" rx="3" fill="#89b4fa"/>
+<text x="375.83" y="81.17" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">661</text>
+<text x="375.83" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">enable
+toxic
+sweep
+def</text>
+<rect x="457.48" y="82.96" width="73.37" height="251.04" rx="3" fill="#89b4fa"/>
+<text x="494.17" y="75.96" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">675</text>
+<text x="494.17" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">move
+matching
+core</text>
+<rect x="575.82" y="76.64" width="73.37" height="257.36" rx="3" fill="#89b4fa"/>
+<text x="612.50" y="69.64" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">692</text>
+<text x="612.50" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">risk
+cached
+fast
+path</text>
+<rect x="694.15" y="68.83" width="73.37" height="265.17" rx="3" fill="#89b4fa"/>
+<text x="730.83" y="61.83" fill="#cdd6f4" font-family="Arial" font-size="10" text-anchor="middle">713</text>
+<text x="730.83" y="354" fill="#a6adc8" font-family="Arial" font-size="9" text-anchor="middle">disable
+expensive
+tele</text>
+</svg>

@@ -5,8 +5,8 @@
 #include <pthread.h>
 #include <cpuid.h>
 
-// Single source of truth for all TSC-related operations.
-// Header-only. No .cpp needed. NEVER include non-hot-path code here.
+
+
 
 __attribute__((always_inline))
 static inline uint64_t tsc_now() noexcept {
@@ -28,7 +28,7 @@ static inline double calibrate_tsc_ghz() {
         double ns = (t2.tv_sec - t1.tv_sec) * 1e9 + (t2.tv_nsec - t1.tv_nsec);
         samples[i] = (c2 - c1) / ns;
     }
-    // bubble sort 5 elements, return median (index 2)
+
     for (int i = 0; i < 5; i++)
         for (int j = i + 1; j < 5; j++)
             if (samples[j] < samples[i]) {

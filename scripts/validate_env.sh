@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# validate_env.sh — pre-flight environment checks.
-# Exits with non-zero if any hard requirement fails.
 
 set -uo pipefail
 
@@ -17,14 +15,12 @@ echo "=== Latency Forensics Environment Validation ==="
 echo "Target core: $TARGET_CORE"
 echo ""
 
-# ── TSC invariance (hard requirement) ──
 if grep -q "constant_tsc" /proc/cpuinfo && grep -q "nonstop_tsc" /proc/cpuinfo; then
     pass "TSC is invariant (constant_tsc + nonstop_tsc)"
 else
     fail "TSC NOT invariant — timing unreliable. Check CPUID 0x80000007 bit 8."
 fi
 
-# ── CPU frequency governor ──
 GOV_PATH="/sys/devices/system/cpu/cpu${TARGET_CORE}/cpufreq/scaling_governor"
 if [ -f "$GOV_PATH" ]; then
     GOV=$(cat "$GOV_PATH")
@@ -37,7 +33,6 @@ else
     warn "scaling_governor sysfs not found (may be OK on some systems)"
 fi
 
-# ── Intel turbo ──
 TURBO_PATH="/sys/devices/system/cpu/intel_pstate/no_turbo"
 if [ -f "$TURBO_PATH" ]; then
     TURBO=$(cat "$TURBO_PATH")
@@ -50,7 +45,6 @@ else
     warn "no_turbo sysfs not found (non-Intel CPU or different pstate driver)"
 fi
 
-# ── Core isolation ──
 ISOLATED_PATH="/sys/devices/system/cpu/isolated"
 if [ -f "$ISOLATED_PATH" ]; then
     ISOLATED=$(cat "$ISOLATED_PATH")
@@ -63,7 +57,6 @@ else
     warn "isolated sysfs not found — core isolation may not be active"
 fi
 
-# ── Transparent huge pages ──
 THP_PATH="/sys/kernel/mm/transparent_hugepage/enabled"
 if [ -f "$THP_PATH" ]; then
     THP=$(cat "$THP_PATH")
@@ -76,14 +69,12 @@ else
     warn "THP sysfs not found"
 fi
 
-# ── numactl available ──
 if command -v numactl &>/dev/null; then
     pass "numactl available"
 else
     warn "numactl not found. Install: sudo apt install numactl"
 fi
 
-# ── Required libraries ──
 for lib in libsqlite3 libssl libcrypto; do
     if ldconfig -p 2>/dev/null | grep -q "$lib"; then
         pass "$lib found"

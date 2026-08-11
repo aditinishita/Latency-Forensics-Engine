@@ -22,6 +22,23 @@ struct RunConfig {
     double      spike_mult    = 2.0;
     std::string config_name   = "baseline";
     int         core_id       = 2;
+    uint32_t    warmups       = 1;
+    uint32_t    runs          = 10;
+    std::string sweep_policy  = "canonical";
+    std::string regime        = "normal";
+    std::string mode          = "benchmark";
+    std::string inject_failure = "none";
+    std::string env_quality   = "DEGRADED";
+    std::string input_itch;
+    std::string itch_symbol;
+    bool        risk_enabled  = false;
+    uint32_t    max_order_size = 10000;
+    double      fat_finger_pct = 0.10;
+    uint64_t    max_notional = 500000000ULL;
+    bool        stp_enabled = false;
+    uint32_t    collar_ticks = 100;
+    uint32_t    auction_window = 10;
+    double      auction_lvl_thresh = 5.0;
 };
 
 struct ExperimentResult {
@@ -30,7 +47,7 @@ struct ExperimentResult {
     double               stddev_p99_ns;
     double               snr;
     double               welch_p;
-    bool                 significant;  // snr > 2.0 AND welch_p < 0.01
+    bool                 significant;
 };
 
 class ExperimentRunner {
@@ -41,10 +58,10 @@ public:
     ExperimentRunner(Database& db, double tsc_ghz)
         : db_(db), tsc_ghz_(tsc_ghz) {}
 
-    // Run a single experiment. Returns run_id stored in DB.
+
     int64_t run_single(const RunConfig& cfg);
 
-    // Run an interleaved A/B experiment (2 warmup + 7 measurement runs).
-    // Order: A B A B A B A. Never blocked AAAA BBBB.
+
+
     ExperimentResult run_ab(const RunConfig& a, const RunConfig& b);
 };

@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-title,
+.run-selector,
+.run-pin-status,
+.live-badge,
+.metric-card,
+.metric-value {
+  min-width: 0;
+}
+
+.metric-value {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    height: auto !important;
+    padding: 12px 16px !important;
+    align-items: flex-start !important;
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  .app-title {
+    flex: 1 1 140px;
+    font-size: 14px !important;
+    line-height: 1.35;
+  }
+
+  .run-selector {
+    flex: 1 1 180px;
+    margin-left: 0 !important;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .run-pin-status {
+    flex-basis: 100%;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .app-nav {
+    padding: 0 16px !important;
+    gap: 2px !important;
+  }
+
+  .app-nav button {
+    flex: 1 1 132px;
+    min-width: 0;
+    padding: 10px 8px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .live-dashboard {
+    padding: 16px !important;
+  }
+
+  .live-summary {
+    display: block !important;
+  }
+
+  .live-summary h2 {
+    margin-bottom: 12px !important;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .live-badges {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+
+  .live-badge {
+    flex: 1 1 120px;
+    line-height: 1.35;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)) !important;
+  }
+
+  .history-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

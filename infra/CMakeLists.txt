@@ -5,6 +5,7 @@ add_library(infra STATIC
     metrics_aggregator.cpp
     binary_log.cpp
     replay_engine.cpp
+    itch_order_replay.cpp
     env_validator.cpp
     calibrated_clock.cpp
     experiment_runner.cpp
